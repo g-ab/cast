@@ -20,13 +20,17 @@ To run Stylist: clone https://github.com/g-ab/stylist, run `python3 build.py` in
   `python3 <stylist>/export.py <this repo> <that file>`. Logos changed in Stylist are inside it.
 - **"upgrade Stylist"**: run `python3 <stylist>/export.py <this repo>` (no setup), then follow its report
   (APPLY.md, "Other requests"). The look must not change: if it lists changed tokens, show them before committing.
+  If it lists new tokens, offer to connect them afterwards, in separate commits.
+- **components.json** lists the app's own components for Stylist's App preview (APPLY.md, First time, step 5):
+  when a component is added or changes a lot, update its entry in the same commit.
 - **New brand files as a .zip** (Stylist's "Download brand files", for logos too big for the setup):
   replace the files in brand/ with it.
 
 If export.py stops (exit code 2), the setup wasn't made from the app's current style (not loaded in Stylist
 first, or the app changed since), something in the app changed since the setup was made (the theme file
 edited by hand, a logo replaced) or a logo arrived damaged: show the message and stop, never overwrite.
-If it lists logos "removed in Stylist", ask before deleting them.
+If it lists logos "removed in Stylist", ask before deleting them. If it says the app loads Google fonts itself,
+remove those lines in the same commit: stylist-theme.css loads the fonts.
 Otherwise show the "Changed tokens" list, check the app in light and dark mode, and commit
 (one restyle or upgrade per commit).
 
