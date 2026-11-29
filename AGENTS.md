@@ -2,7 +2,10 @@
 
 ## Cast and its style
 - `--clay` and the `.clay` classes are the clay material colour (the pottery clay), not a style setting. Keep them.
-- After a restyle, an upgrade or new brand files: publish Cast as usual, so gab can check it live.
+- Cast is published by GitHub Pages at https://g-ab.github.io/cast/: pushing to `main` is the publish. After a
+  restyle, an upgrade or new brand files, push so gab can check it live. The old Claude artifact
+  (https://claude.ai/artifact/2QPDrZcFvV5MQnY8CWc2Q9) was retired on 29 Nov 2026: it only says "Cast has moved"
+  and lets people download drawings kept in that copy's browser storage. Don't publish Cast there.
 - If export.py stops on hand edits, gab resolves them in Stylist: open https://g-ab.github.io/stylist/?app=g-ab/cast (or Open from GitHub on the start screen), then sends a new setup.
 
 <!-- stylist:start -->
