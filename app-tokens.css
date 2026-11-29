@@ -7,16 +7,25 @@
   --fill: color-mix(in oklab, var(--ink) 5%, transparent);
   --cut: #d9480f;
   --clay: #d6b19a;
+  --page-accent: var(--accent);
+  --page-sel: var(--fill-sel);
+  --page-warn: var(--danger);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --cut: #ff8a4c;
     --clay: #a9806a;
+    --page-accent: var(--accent-7);
+    --page-sel: var(--accent-12);
+    --page-warn: #b4400f;
   }
 }
 
 :root[data-theme="dark"] {
   --cut: #ff8a4c;
   --clay: #a9806a;
+  --page-accent: var(--accent-7);
+  --page-sel: var(--accent-12);
+  --page-warn: #b4400f;
 }

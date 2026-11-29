@@ -125,19 +125,19 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 290px;mi
 .pr-page .pitem{cursor:move}
 .pr-page .phit{fill:transparent;pointer-events:all}
 .pr-page .pitem:hover .pcut{fill:#ece0d6}
-.pr-page .pitem.on .pcut{fill:#e3edfb;stroke:#0b5fd0}
-.pr-page .pitem.off .pcut{stroke:#c2410c;stroke-dasharray:2 1}
-.pr-page .psel{fill:none;stroke:#0b5fd0;stroke-width:var(--sw,.25);stroke-dasharray:calc(var(--sw,.25)*4) calc(var(--sw,.25)*3)}
-.pr-page .pdim{stroke:#0b5fd0;stroke-width:var(--sw,.25);fill:none}
-.pr-page .pdimt{font:600 3.4px var(--font-mono);fill:#0b5fd0;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:.8px}
+.pr-page .pitem.on .pcut{fill:var(--page-sel);stroke:var(--page-accent)}
+.pr-page .pitem.off .pcut{stroke:var(--page-warn);stroke-dasharray:2 1}
+.pr-page .psel{fill:none;stroke:var(--page-accent);stroke-width:var(--sw,.25);stroke-dasharray:calc(var(--sw,.25)*4) calc(var(--sw,.25)*3)}
+.pr-page .pdim{stroke:var(--page-accent);stroke-width:var(--sw,.25);fill:none}
+.pr-page .pdimt{font:600 3.4px var(--font-mono);fill:var(--page-accent);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:.8px}
 .pr-page .pmargin{fill:none;stroke:#cfd6de;stroke-width:.2;stroke-dasharray:1 1.5}
-.pr-page .pguide{stroke:#0b5fd0;stroke-width:var(--sw,.25);stroke-dasharray:calc(var(--sw,.25)*5) calc(var(--sw,.25)*4)}
+.pr-page .pguide{stroke:var(--page-accent);stroke-width:var(--sw,.25);stroke-dasharray:calc(var(--sw,.25)*5) calc(var(--sw,.25)*4)}
 .pr-ang{display:flex;align-items:center;gap:2px;height:var(--control-md);padding:0 4px;color:var(--muted);font:500 12px var(--font-mono)}
 .pr-ang input{width:58px;height:var(--control-sm);padding:0 6px;text-align:right}
-.pr-page .prot{fill:#fff;stroke:#0b5fd0;stroke-width:var(--sw,.25);r:calc(var(--sw,.25)*5px);cursor:grab}
-.pr-page .prot:hover{fill:#e3edfb}
-.pr-page .prstem{stroke:#0b5fd0;stroke-width:var(--sw,.25);pointer-events:none}
-.pr-page .prang{font:600 3.4px var(--font-mono);fill:#0b5fd0;paint-order:stroke;stroke:#fff;stroke-width:.8px}
+.pr-page .prot{fill:#fff;stroke:var(--page-accent);stroke-width:var(--sw,.25);r:calc(var(--sw,.25)*5px);cursor:grab}
+.pr-page .prot:hover{fill:var(--page-sel)}
+.pr-page .prstem{stroke:var(--page-accent);stroke-width:var(--sw,.25);pointer-events:none}
+.pr-page .prang{font:600 3.4px var(--font-mono);fill:var(--page-accent);paint-order:stroke;stroke:#fff;stroke-width:.8px}
 .pr-rotating,.pr-rotating *{cursor:grabbing!important}
 .pr-page .pempty{font:4px var(--font-ui);fill:#9aa4ae;text-anchor:middle}
 .pr-zoom{display:flex;align-items:center;gap:var(--space-1)}
@@ -145,7 +145,7 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 290px;mi
 .pr-pages{cursor:grab;user-select:none;-webkit-user-select:none}
 .pr-pages.panning{cursor:grabbing}
 .pr-page .ph{font:3px var(--font-mono);fill:#666}
-/* on screen, lines stay 1 px at any zoom (like Figma): --sw is one screen pixel in mm, set as you zoom. The PDF uses 0.5 pt */
+/* pattern pages are white paper in light and dark mode: their selection, guides and warnings use the --page-* app tokens. On screen, lines stay 1 px at any zoom (like Figma): --sw is one screen pixel in mm, set as you zoom. The PDF uses 0.5 pt */
 .pr-page .pcut{fill:#f6efe9;stroke:#111;stroke-width:var(--sw,.25)}
 .pr-page .pfold{fill:none;stroke:#111;stroke-width:var(--sw,.25);stroke-dasharray:calc(var(--sw,.25)*6) calc(var(--sw,.25)*4);pointer-events:none}
 .pr-page .plab{font:600 4px var(--font-ui);fill:#222;text-anchor:middle}
@@ -763,7 +763,7 @@ function ghostAt(vk,p,u,v){
   const dx=n[0]-q[0],dy=n[1]-q[1],L=dx*dx+dy*dy,t=clamp(((a-q[0])*dx+(b-q[1])*dy)/(L||1),0,1);
   return {vk,i,pt:[r1(q[0]+t*dx),r1(q[1]+t*dy)]};
 }
-const ADD_CURSOR=`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='6' fill='white' stroke='%230b5fd0' stroke-width='1.6'/><path d='M11 8v6M8 11h6' stroke='%230b5fd0' stroke-width='1.6' stroke-linecap='round'/></svg>") 11 11, copy`;
+const addCursor=(()=>{let k,u;return ()=>{const c=encodeURIComponent(hexOf(cssVar('--accent-line'))||'#0b5fd0');if(c!==k){k=c;u=`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='6' fill='white' stroke='${c}' stroke-width='1.6'/><path d='M11 8v6M8 11h6' stroke='${c}' stroke-width='1.6' stroke-linecap='round'/></svg>") 11 11, copy`}return u}})(); // the accent, read when used so it follows the theme and dark mode
 function setGhost(g){
   const old=ui.ghost;ui.ghost=g;
   const same=old&&g&&old.vk===g.vk&&old.i===g.i&&eq(old.pt[0],g.pt[0])&&eq(old.pt[1],g.pt[1]);
@@ -1322,7 +1322,7 @@ function hover(vk,u,v){
   else if(ui.tool==='split')c=st.pieces.some(p=>reachable(p)&&splitAt(vk,p,u,v)>=0)?'pointer':piecesAt(vk,u,v,0).length?'crosshair':'default';
   else if(ui.tool==='select'&&jointAt(vk,sp,u,v)>=0)c='crosshair';
   else if(ui.tool==='select'&&(g=splitAt(vk,sp,u,v))>=0){c=axIx(vk,sp.splits[g].axis)?'ns-resize':'ew-resize';g=null;}
-  else if(ui.tool==='select'&&(g=ghostAt(vk,sp,u,v)))c=ADD_CURSOR;
+  else if(ui.tool==='select'&&(g=ghostAt(vk,sp,u,v)))c=addCursor();
   else if(ui.tool==='measure'&&edgeAt(vk,sp||piecesAt(vk,u,v,7)[0],u,v)>=0)c='text';
   else{
     const et=ui.tool==='select'?edgeTarget(vk,u,v):null;
