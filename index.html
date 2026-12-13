@@ -334,6 +334,8 @@ body.pat header{position:fixed;top:0;left:0;right:0;z-index:45;pointer-events:no
   aside{position:static;width:auto;max-height:none;border-radius:0;box-shadow:none;border-top:1px solid var(--border)}
   kbd{display:none}
 }
+/* Home: the logo pill stays pinned top-left at every width (narrow screens unpin the header for the drawing layout only) */
+body.home header{position:fixed;top:0;left:0;right:auto;z-index:30;pointer-events:none}
 </style>
 </head>
 <body>
