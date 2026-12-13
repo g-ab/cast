@@ -6,6 +6,9 @@
   restyle, an upgrade or new brand files, push so gab can check it live. The old Claude artifact
   (https://claude.ai/artifact/2QPDrZcFvV5MQnY8CWc2Q9) was retired on 29 Nov 2026: it only says "Cast has moved"
   and lets people download drawings kept in that copy's browser storage. Don't publish Cast there.
+- After every restyle, upgrade or brand change, run `python3 tools/fingerprint-css.py` and commit index.html with it:
+  it updates the `?v=` on the style file links, so browsers don't mix a cached old theme with the new page
+  (that mix left panels without a background after the Stylist 2.0 restyle).
 - If export.py stops on hand edits, gab resolves them in Stylist: open https://g-ab.github.io/stylist/?app=g-ab/cast (or Open from GitHub on the start screen), then sends a new setup.
 
 <!-- stylist:start -->
