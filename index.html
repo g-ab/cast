@@ -99,7 +99,7 @@ kbd{font:500 calc(10/14*var(--text-base)) var(--font-mono);color:var(--text-subd
 
 main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 290px;min-height:0}
 .sheet{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:0;margin:var(--space-2);background:var(--border);border:0;border-radius:0;overflow:hidden;min-height:0;min-width:0}
-.view{position:relative;background:var(--surface);border:0;border-radius:0;overflow:hidden;min-height:0}
+.view{position:relative;background:var(--background);border:0;border-radius:0;overflow:hidden;min-height:0}
 .view svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 .vlabel{position:absolute;top:var(--space-2);left:var(--space-2);font:600 calc(11/14*var(--text-base)) var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text);pointer-events:none;background:var(--surface);border:0;box-shadow:var(--shadow-raised);padding:4px 11px;border-radius:var(--radius-pill)}
 .vlabel span{font-weight:400;color:var(--text-subdued);margin-left:var(--space-2);letter-spacing:.04em}
@@ -251,14 +251,14 @@ input[type=number]{font-family:var(--font-mono);font-variant-numeric:tabular-num
 .corner{display:grid;grid-template-columns:72px 1fr;gap:var(--space-3);align-items:center;margin-top:var(--space-2)}
 .corner input[type=range]{padding:0;background:none;border:0;accent-color:var(--accent)}
 .joint{fill:var(--surface);stroke:var(--accent);stroke-width:1.75}
-.elen{font:500 calc(10.5/14*var(--text-base)) var(--font-mono);fill:var(--accent);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.elen{font:500 calc(10.5/14*var(--text-base)) var(--font-mono);fill:var(--accent);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--background);stroke-width:3px;stroke-linejoin:round}
 .box.sel{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
 .bname{font:500 calc(11/14*var(--text-base)) var(--font-mono);fill:var(--text-subdued);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .stroke,.live{fill:none;stroke:var(--pencil);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .guide{stroke:var(--accent);stroke-width:1;stroke-dasharray:4 4;fill:none}
 .handle{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
 .dim{stroke:var(--accent);stroke-width:1;fill:none}
-.dimt{font:600 calc(11/14*var(--text-base)) var(--font-mono);fill:var(--accent);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.dimt{font:600 calc(11/14*var(--text-base)) var(--font-mono);fill:var(--accent);paint-order:stroke;stroke:var(--background);stroke-width:3px;stroke-linejoin:round}
 
 
 /* floating top chrome */
@@ -279,7 +279,7 @@ body{grid-template-rows:1fr}
 header{position:fixed;top:0;left:0;right:290px;z-index:30;pointer-events:none}
 header>*{pointer-events:auto}
 .sheet{margin:0}
-main{background:var(--surface)}
+main{background:var(--background)}
 main>aside{margin:var(--space-3);box-shadow:var(--shadow-floating)}
 /* Drawing and Patterns are tabs; each view's own tools sit on the right */
 header>.spacer{pointer-events:none}
