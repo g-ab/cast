@@ -317,6 +317,21 @@ main.fading,main.fading~.printer{opacity:0;transition:opacity var(--motion-slow-
 .home:not([hidden]){animation:fadein var(--motion-slow, 300ms) var(--ease-slow, ease)}
 main.entering{animation:fadein var(--motion-slow, 300ms) var(--ease-slow, ease)}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+/* menus and the edit popover: moderate in, moderate-exit out (Stylist's dropdown); they drop in 4px × --motion-move.
+   display transitions with allow-discrete, so [hidden] waits for the exit; browsers without it just open and close instantly */
+.menu,.pop{transition:opacity var(--motion-moderate-exit, 90ms) var(--ease-exit, ease-in),transform var(--motion-moderate-exit, 90ms) var(--ease-exit, ease-in),display var(--motion-moderate-exit, 90ms) allow-discrete}
+.menu:not([hidden]),.pop:not([hidden]){opacity:1;transform:none;transition-duration:var(--motion-moderate, 160ms);transition-timing-function:var(--ease-moderate, ease)}
+.menu[hidden],.pop[hidden]{opacity:0;transform:translateY(calc(-4px * var(--motion-move, 1)))}
+@starting-style{.menu:not([hidden]),.pop:not([hidden]){opacity:0;transform:translateY(calc(-4px * var(--motion-move, 1)))}}
+/* Save changes dialog: slow in, slow-exit out (Stylist's dialog); the dim fades, the card rises 8px × --motion-move */
+.modal{transition:opacity var(--motion-slow-exit, 130ms) var(--ease-exit, ease-in),display var(--motion-slow-exit, 130ms) allow-discrete}
+.modal:not([hidden]){opacity:1;transition-duration:var(--motion-slow, 240ms);transition-timing-function:var(--ease-slow, ease)}
+.modal[hidden]{opacity:0}
+@starting-style{.modal:not([hidden]){opacity:0}}
+.modal-card{transition:transform var(--motion-slow-exit, 130ms) var(--ease-exit, ease-in)}
+.modal:not([hidden]) .modal-card{transform:none;transition-duration:var(--motion-slow, 240ms);transition-timing-function:var(--ease-slow, ease)}
+.modal[hidden] .modal-card{transform:translateY(calc(8px * var(--motion-move, 1)))}
+@starting-style{.modal:not([hidden]) .modal-card{transform:translateY(calc(8px * var(--motion-move, 1)))}}
 /* every floating bar is --bar-height tall with the same --inset; controls inside are --control-md */
 header .fl{height:var(--bar-height);box-sizing:border-box;align-items:center}
 header .fl-brand{align-self:auto;padding:0 var(--space-2) 0 var(--space-4)}
