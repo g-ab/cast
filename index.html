@@ -1962,8 +1962,8 @@ function init3D(){
     r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
     host.appendChild(r.domElement);
     const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,100000);
-    scene.add(new THREE.HemisphereLight(0xffffff,0x8d98a3,0.6));
-    const sun=new THREE.DirectionalLight(0xffffff,0.62);sun.position.set(0.6,1,0.8);scene.add(sun);
+    scene.add(new THREE.HemisphereLight(0xffffff,0xd8d4d0,0.6)); // neutral lights, tuned so a face turned up shows --clay as it is
+    const sun=new THREE.DirectionalLight(0xffffff,0.42);sun.position.set(0.6,1,0.8);scene.add(sun);
     const fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(-0.8,0.3,-0.5);scene.add(fill);
     const ctl=new THREE.OrbitControls(cam,r.domElement);
     ctl.enableDamping=false;ctl.screenSpacePanning=true;
@@ -2027,8 +2027,8 @@ function update3D(){
       m={key,mesh,lines};V3.meshes.set(p.id,m);
     }
     const on=isSel(p)||cuts.some(isSel)||(p.mergeId&&st.pieces.some(o=>o.mergeId===p.mergeId&&isSel(o)));
-    m.mesh.material.color.copy(on?clay.clone().lerp(sel,0.3):clay);
-    m.lines.material.color.copy(on?sel:ink);
+    m.mesh.material.color.copy(clay); // the clay stays the --clay token, selected or not
+    m.lines.material.color.copy(on?sel:ink);m.lines.material.opacity=on?1:0.6; // selection shows on the edges
   }
   for(const [id,m] of V3.meshes)if(!seen.has(id)){V3.scene.remove(m.mesh);V3.scene.remove(m.lines);m.mesh.geometry.dispose();m.lines.geometry.dispose();V3.meshes.delete(id);}
   /* a faint floor grid at height 0, sized to the object */
